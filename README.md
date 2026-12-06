@@ -1,4 +1,4 @@
-# HealthTrack — Patient Symptom Tracker ( AIden AI Build )
+# HealthTrack — Patient Symptom Tracker (Aiden AI Build)
 
 HealthTrack is a small web application that lets a patient log symptoms, review their
 history in chronological order, and show their doctor a severity trend and summary.
