@@ -147,6 +147,12 @@ def get_summary(patient_id: PatientId, conn=Depends(get_conn)):
     return repository.summary(conn, patient_id)
 
 
+@app.get("/health", include_in_schema=False)
+def health():
+    """Liveness probe for local tooling and hosting platforms."""
+    return {"status": "ok"}
+
+
 @app.get("/", include_in_schema=False)
 def index():
     return FileResponse(STATIC / "index.html")

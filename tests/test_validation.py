@@ -83,6 +83,12 @@ def test_api_responses_are_not_cached(client):
     assert client.get(f"/api/patients/{P}/symptoms").headers["cache-control"] == "no-store"
 
 
+def test_health_endpoint(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_frontend_assets_are_served(client):
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/styles.css").status_code == 200

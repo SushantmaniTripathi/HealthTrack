@@ -136,7 +136,7 @@ python -m pytest
 python -m pytest --cov=app --cov-report=term-missing
 ```
 
-**49 tests**, all passing. Coverage is **95% overall** and **100%** for `config.py`,
+**50 tests**, all passing. Coverage is **95% overall** and **100%** for `config.py`,
 `database.py`, `models.py` and `repository.py` (`main.py` is 95%). `seed.py` is a
 standalone demo helper and is not unit-tested.
 
@@ -152,6 +152,7 @@ The suite covers:
 - 30-day trend averaging, exclusion of old data and future-dated rows, empty ranges and window bounds
 - summary totals, averages, maximums, case-insensitive symptom counts and the empty state
 - security headers, `Cache-Control: no-store` on API responses, and static assets being served
+- the `/health` liveness endpoint
 
 CI runs the same suite on Python 3.10 and 3.12 for every push and pull request
 (`.github/workflows/ci.yml`).
@@ -166,6 +167,7 @@ CI runs the same suite on Python 3.10 and 3.12 for every push and pull request
 | `GET` | `/api/patients/{id}/symptoms` | All logs for one patient, oldest first (`timestamp`, then `id`). |
 | `GET` | `/api/patients/{id}/trends?days=30` | Average severity per UTC day, ascending. `days` is 1–365. |
 | `GET` | `/api/patients/{id}/summary` | Totals, average, maximum, top 3 symptoms, first and last log. |
+| `GET` | `/health` | Liveness probe used by local tooling and hosting platforms. Returns `{"status":"ok"}`. |
 
 ### Submit an entry
 
@@ -313,7 +315,7 @@ it honestly.
   server and a malformed response; tightened validation (strict integers, patient-ID
   charset, description length cap); added security headers, the CI workflow and the
   vendored chart library; and rewrote this README so it matches the code.
-- **Verification:** `python -m pytest` passes all 49 tests, and the coverage numbers quoted
+- **Verification:** `python -m pytest` passes all 50 tests, and the coverage numbers quoted
   above come from `python -m pytest --cov=app`.
 
 ---
