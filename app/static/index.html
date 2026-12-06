@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HealthTrack: log symptoms, review history and share a severity summary with your doctor.">
+<meta name="color-scheme" content="light">
+<title>HealthTrack</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>HealthTrack</h1>
+    <p class="note">Demo with synthetic data. This is a log, not medical advice.</p>
+  </div>
+  <button id="print-btn" class="btn ghost" type="button">Save summary for your doctor</button>
+</header>
+
+<p class="print-only" id="print-head"></p>
+
+<main class="grid">
+  <section class="card" id="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Log a symptom</h2>
+    <form id="symptom-form" novalidate>
+      <label for="patient-id">Patient ID</label>
+      <input id="patient-id" value="demo-patient-001" maxlength="64" autocomplete="off"
+             pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}" required
+             aria-describedby="patient-hint">
+      <p id="patient-hint" class="hint">Letters, numbers, dots, underscores and hyphens.</p>
+
+      <label for="description">What are you feeling?</label>
+      <input id="description" placeholder="e.g. headache behind the eyes" maxlength="200"
+             autocomplete="off" required>
+
+      <label for="severity">Severity <output id="severity-out" class="sev-badge">5</output>
+        <span class="hint">1 mild, 10 severe</span></label>
+      <input id="severity" type="range" min="1" max="10" step="1" value="5">
+
+      <button id="submit-btn" class="btn" type="submit">Save entry</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="history-title">
+    <h2 id="history-title">History <span class="hint">oldest first, newest at the bottom</span></h2>
+    <p id="history-status" class="status" role="status" aria-live="polite"></p>
+    <div class="table-wrap" id="table-wrap" aria-busy="false">
+      <table>
+        <caption class="sr-only">Symptom history for the selected patient, oldest first</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">Symptom</th><th scope="col">Severity</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No entries yet. Log your first symptom on the left.</p>
+  </section>
+
+  <section class="card wide" aria-labelledby="insights-title">
+    <h2 id="insights-title">Insights for your doctor</h2>
+    <div class="stats" id="stats"></div>
+    <h3>Average severity per day, last 30 days</h3>
+    <div id="chart" role="img" aria-label="Line chart of average symptom severity per day for the last 30 days"></div>
+    <p id="chart-empty" class="empty" hidden>No entries in the last 30 days, so there is nothing to chart yet.</p>
+  </section>
+</main>
+
+<noscript><p class="status error">HealthTrack needs JavaScript to log symptoms and show your history.</p></noscript>
+
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
