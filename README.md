@@ -86,7 +86,6 @@ healthtrack/
 ├── .github/workflows/ci.yml
 ├── pyproject.toml
 ├── requirements.txt
-├── requirements-dev.txt
 └── README.md
 ```
 
@@ -98,7 +97,7 @@ healthtrack/
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m app.seed          # optional demo data
 .\.venv\Scripts\python -m uvicorn app.main:app --reload
 ```
@@ -108,7 +107,7 @@ py -m venv .venv
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 python -m app.seed                          # optional demo data
 uvicorn app.main:app --reload
 ```
@@ -125,8 +124,8 @@ Override it with the `HEALTHTRACK_DB` environment variable, for example:
 $env:HEALTHTRACK_DB = "C:\temp\healthtrack-test.db"
 ```
 
-Install `requirements.txt` instead of `requirements-dev.txt` if you only want to run the
-app and not the tests.
+All dependencies, including the test tooling, are pinned to exact versions in
+`requirements.txt`, so a fresh install reproduces the same environment.
 
 ---
 
